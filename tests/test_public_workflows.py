@@ -46,3 +46,23 @@ def test_azure_jobs_require_repository_opt_in():
         condition = yaml.safe_load(source)["jobs"][job]["if"]
         assert "vars.ENABLE_AZURE_WORKFLOWS == 'true'" in condition
         assert "main" in condition
+
+
+def test_missing_workflow_switch_is_created_at_repository_scope():
+    with patch.object(setup.subprocess, "run") as run:
+        run.return_value.stdout = "OTHER_SETTING\n"
+        setup.ensure_workflow_opt_in("example/repository")
+    lookup, create = [call.args[0] for call in run.call_args_list]
+    assert "--paginate" in lookup
+    assert create == [
+        "gh", "api", "repos/example/repository/actions/variables", "--method", "POST",
+        "-f", "name=ENABLE_AZURE_WORKFLOWS", "-f", "value=false",
+    ]
+
+
+def test_existing_workflow_switch_is_never_written():
+    with patch.object(setup.subprocess, "run") as run:
+        run.return_value.stdout = "OTHER_SETTING\nENABLE_AZURE_WORKFLOWS\n"
+        setup.ensure_workflow_opt_in("example/repository")
+    run.assert_called_once()
+    assert "--paginate" in run.call_args.args[0]

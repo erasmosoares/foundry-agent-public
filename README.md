@@ -287,9 +287,9 @@ vector store already in the same environment.
 <details open>
 <summary>Verify the variables in GitHub Settings</summary>
 
-Open **Settings → Environments → dev**. The screenshot shows the earlier layout. Store all four `AZURE_*` values under **Environment secrets** now. Repeat for `prod` using its own identity and resource names.
+Open **Settings → Environments → dev**. Verify the four `AZURE_*` entries under **Environment secrets** and the remaining settings under **Environment variables**. Repeat for `prod` using its own identity and resource names.
 
-<img src="docs/images/github-variables.png" width="840" alt="Environment configuration in GitHub Settings.">
+<img src="docs/images/github-variables.png" width="840" alt="GitHub dev environment with four Azure secrets and eight environment variables.">
 
 </details>
 
@@ -331,9 +331,10 @@ Azure authentication uses OIDC and does not require a client secret.
 ## 4. Run CI and deploy dev
 
 After protecting `main` and both environments, open **Settings → Secrets and
-variables → Actions → Variables**. Create a **repository** variable named
-`ENABLE_AZURE_WORKFLOWS` with value `true`. This enables deployments and
-scheduled ingestion. Leave it unset for a documentation-only copy.
+variables → Actions → Variables**. With `--set-github`, the helper creates the repository variable
+`ENABLE_AZURE_WORKFLOWS` with value `false` if missing and preserves existing values.
+Set it to `true` when ready to enable deployments and scheduled ingestion.
+Leave it unset or set it to `false` for a documentation-only copy.
 
 
 ![After CI passes on main, dev deploys automatically. Manually promote the same commit to prod, with approval if configured.](docs/images/deployment-flow.svg)

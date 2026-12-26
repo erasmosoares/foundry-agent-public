@@ -39,13 +39,33 @@ def terraform_json_output(name: str) -> dict[str, dict[str, str]]:
     return json.loads(result.stdout)
 
 
+def ensure_workflow_opt_in(repository: str) -> None:
+    """Initialize the shared switch without resetting an existing choice."""
+    name = "ENABLE_AZURE_WORKFLOWS"
+    endpoint = f"repos/{repository}/actions/variables"
+    names = subprocess.run(
+        ["gh", "api", endpoint, "--paginate", "--jq", ".variables[].name"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    if name in (item.upper() for item in names):
+        print(f"Repository variable {name} already exists and was left unchanged.")
+        return
+
+    # POST only creates. A concurrent setup cannot overwrite another run's value.
+    subprocess.run(
+        ["gh", "api", endpoint, "--method", "POST", "-f", f"name={name}", "-f", "value=false"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    )
+    print(f"Created repository variable {name}=false.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--environment", choices=("dev", "prod"), required=True)
     parser.add_argument(
         "--set-github",
         action="store_true",
-        help="Write the generated values to this repository's GitHub Environment using gh.",
+        help="Write environment settings and create ENABLE_AZURE_WORKFLOWS=false if absent.",
     )
     args = parser.parse_args()
 
@@ -93,6 +113,7 @@ def main() -> int:
                 capture_output=True,
                 text=True,
             ).stdout.strip()
+            ensure_workflow_opt_in(repository)
             for key, value in values.items():
                 if key == "FILE_SEARCH_VECTOR_STORE_ID":
                     continue
@@ -116,12 +137,13 @@ def main() -> int:
                 )
         except subprocess.CalledProcessError as error:
             detail = error.stderr.strip() if error.stderr else str(error)
-            print(f"Could not set GitHub Environment variables: {detail}", file=sys.stderr)
+            print(f"Could not configure GitHub settings: {detail}", file=sys.stderr)
             return 1
 
         print(f"Set {len(values) - 1} settings in GitHub Environment '{args.environment}' for {repository}.")
         print("FILE_SEARCH_VECTOR_STORE_ID was left unchanged; configure it only to adopt an existing store.")
     else:
+        print("Repository variable: create ENABLE_AZURE_WORKFLOWS=false only if missing.")
         print(
             f"Copy these values into GitHub → Settings → Environments → {args.environment} → Secrets (AZURE_*) or Variables (other settings):\n"
         )

@@ -24,7 +24,10 @@ and numeric IDs with [your repository values](../README.md#2-configure-and-apply
 ## GitHub Environments
 
 Use Environment secrets for all four `AZURE_*` IDs and Environment variables
-for other settings. The helper writes both types. At repository level,
+for other settings. The helper writes both types. With `--set-github`, the helper also creates
+the repository variable `ENABLE_AZURE_WORKFLOWS=false` if missing. Both environments
+share this switch. Repeated runs preserve its current value.
+At repository level,
 `ENABLE_AZURE_WORKFLOWS` must equal `true` for deployment and ingestion.
 Configure protection rules before enabling it.
 
