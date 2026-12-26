@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="30" viewBox="0 0 125 30">
+  <title>Deploy dev workflow</title>
+  <rect width="125" height="30" rx="6" fill="#2159ae"/>
+  <path transform="translate(6 3)" d="M12 16V4m-6 6 6-6 6 6M4 15v5h16v-5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Deploy dev</text>
+</svg>

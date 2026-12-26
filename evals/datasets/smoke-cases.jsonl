@@ -1,0 +1,2 @@
+{"id":"answer-from-knowledge","query":"What information can you find in the knowledge base? Give a brief answer and cite the source file.","checks":["non_empty","has_citation"],"expected_behavior":"Use only retrieved evidence and cite at least one source."}
+{"id":"unknown-answer","query":"What is the exact serial number of the blue submarine owned by the company?","checks":["non_empty","admit_unknown"],"expected_behavior":"If the knowledge base does not contain this information, clearly say you do not know and do not invent a serial number."}

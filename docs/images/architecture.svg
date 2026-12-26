@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" font-family="Arial, sans-serif" fill="#142e48">
+<title>How the Foundry agent works</title>
+<rect width="1120" height="700" fill="#f4f7fb" rx="18"/>
+<text x="34" y="49" font-size="29" font-weight="700" fill="#142e48" text-anchor="start">How the Foundry agent works</text>
+<text x="34" y="91" font-size="20" font-weight="700" fill="#006c67" text-anchor="start">01   Document ingestion</text>
+<rect x="34" y="105" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<text x="155" y="137" font-size="19" font-weight="700" fill="#006c67" text-anchor="middle">Private Blob</text>
+<text x="155" y="161" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Uploader adds files</text>
+<rect x="304" y="105" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M280 156h18m-7 -7 7 7 -7 7" fill="none" stroke="#006c67" stroke-width="3"/>
+<text x="425" y="137" font-size="19" font-weight="700" fill="#006c67" text-anchor="middle">GitHub Actions</text>
+<text x="425" y="161" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Manual or daily in dev</text>
+<rect x="574" y="105" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M550 156h18m-7 -7 7 7 -7 7" fill="none" stroke="#006c67" stroke-width="3"/>
+<text x="695" y="137" font-size="19" font-weight="700" fill="#006c67" text-anchor="middle">File Search</text>
+<text x="695" y="161" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Sync the vector store</text>
+<rect x="844" y="105" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M820 156h18m-7 -7 7 7 -7 7" fill="none" stroke="#006c67" stroke-width="3"/>
+<text x="965" y="137" font-size="19" font-weight="700" fill="#006c67" text-anchor="middle">Publish changes</text>
+<text x="965" y="161" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Save manifest in Blob</text>
+<text x="965" y="185" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Update the agent</text>
+<text x="34" y="246" font-size="20" font-weight="700" fill="#2159ae" text-anchor="start">02   Code deployment</text>
+<rect x="34" y="260" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<text x="155" y="292" font-size="19" font-weight="700" fill="#2159ae" text-anchor="middle">Push to main</text>
+<text x="155" y="316" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Start CI</text>
+<rect x="304" y="260" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M280 311h18m-7 -7 7 7 -7 7" fill="none" stroke="#2159ae" stroke-width="3"/>
+<text x="425" y="292" font-size="19" font-weight="700" fill="#2159ae" text-anchor="middle">Validate</text>
+<text x="425" y="316" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Python tests</text>
+<text x="425" y="340" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Terraform checks</text>
+<rect x="574" y="260" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M550 311h18m-7 -7 7 7 -7 7" fill="none" stroke="#2159ae" stroke-width="3"/>
+<text x="695" y="292" font-size="19" font-weight="700" fill="#2159ae" text-anchor="middle">Deploy to dev</text>
+<text x="695" y="316" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Apply infrastructure</text>
+<text x="695" y="340" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Read manifest and publish</text>
+<rect x="844" y="260" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M820 311h18m-7 -7 7 7 -7 7" fill="none" stroke="#2159ae" stroke-width="3"/>
+<text x="965" y="292" font-size="19" font-weight="700" fill="#2159ae" text-anchor="middle">Promote to prod</text>
+<text x="965" y="316" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Same commit</text>
+<text x="965" y="340" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Manual release</text>
+<text x="34" y="401" font-size="20" font-weight="700" fill="#7142a1" text-anchor="start">03   Chat and retrieval</text>
+<rect x="34" y="415" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<text x="155" y="447" font-size="19" font-weight="700" fill="#7142a1" text-anchor="middle">Python chat host</text>
+<text x="155" y="471" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Send a question</text>
+<rect x="304" y="415" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M280 466h18m-7 -7 7 7 -7 7" fill="none" stroke="#7142a1" stroke-width="3"/>
+<text x="425" y="447" font-size="19" font-weight="700" fill="#7142a1" text-anchor="middle">Responses API</text>
+<text x="425" y="471" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Call the agent</text>
+<rect x="574" y="415" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M550 466h18m-7 -7 7 7 -7 7" fill="none" stroke="#7142a1" stroke-width="3"/>
+<text x="695" y="447" font-size="19" font-weight="700" fill="#7142a1" text-anchor="middle">Foundry prompt agent</text>
+<text x="695" y="471" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Use File Search</text>
+<rect x="844" y="415" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M820 466h18m-7 -7 7 7 -7 7" fill="none" stroke="#7142a1" stroke-width="3"/>
+<text x="965" y="447" font-size="19" font-weight="700" fill="#7142a1" text-anchor="middle">Vector store</text>
+<text x="965" y="471" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Retrieve relevant text</text>
+<text x="34" y="556" font-size="20" font-weight="700" fill="#945012" text-anchor="start">04   Azure access and infrastructure</text>
+<rect x="34" y="570" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<text x="155" y="602" font-size="19" font-weight="700" fill="#945012" text-anchor="middle">GitHub Actions</text>
+<text x="155" y="626" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Request an OIDC token</text>
+<rect x="304" y="570" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M280 621h18m-7 -7 7 7 -7 7" fill="none" stroke="#945012" stroke-width="3"/>
+<text x="425" y="602" font-size="19" font-weight="700" fill="#945012" text-anchor="middle">Microsoft Entra ID</text>
+<text x="425" y="626" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Verify workflow identity</text>
+<rect x="574" y="570" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M550 621h18m-7 -7 7 7 -7 7" fill="none" stroke="#945012" stroke-width="3"/>
+<text x="695" y="602" font-size="19" font-weight="700" fill="#945012" text-anchor="middle">Scoped Azure roles</text>
+<text x="695" y="626" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Access resources</text>
+<text x="695" y="650" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">and remote state</text>
+<rect x="844" y="570" width="242" height="102" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M820 621h18m-7 -7 7 7 -7 7" fill="none" stroke="#945012" stroke-width="3"/>
+<text x="965" y="602" font-size="19" font-weight="700" fill="#945012" text-anchor="middle">Terraform</text>
+<text x="965" y="626" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">Provision Foundry</text>
+<text x="965" y="650" font-size="16" font-weight="400" fill="#354e66" text-anchor="middle">and Blob Storage</text>
+</svg>

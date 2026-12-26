@@ -1,0 +1,4 @@
+environment = "prod"
+project_name = "foundry-agent"
+subscription_id = "REPLACE_WITH_AZURE_SUBSCRIPTION_ID"
+github_principal_id = "REPLACE_WITH_PROD_GITHUB_PRINCIPAL_OBJECT_ID"

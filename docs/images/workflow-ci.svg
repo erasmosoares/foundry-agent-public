@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="63" height="30" viewBox="0 0 63 30">
+  <title>CI workflow</title>
+  <rect width="63" height="30" rx="6" fill="#006c67"/>
+  <path transform="translate(6 3)" d="M5 12l5 5L20 6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="20" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">CI</text>
+</svg>

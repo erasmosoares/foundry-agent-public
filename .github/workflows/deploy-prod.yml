@@ -1,0 +1,52 @@
+name: Deploy prod
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  id-token: write
+  statuses: read
+
+jobs:
+  verify-promotion:
+    if: vars.ENABLE_AZURE_WORKFLOWS == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      statuses: read
+    steps:
+      - name: Require main branch and successful dev promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Production can only be deployed from main. Select main when starting this workflow."
+            exit 1
+          fi
+          commit_sha="$GITHUB_SHA"
+          ci_count="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow CI --commit "$commit_sha" --json conclusion,event,headBranch --jq '[.[] | select(.conclusion == "success" and .event == "push" and .headBranch == "main")] | length')"
+          dev_state="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${commit_sha}/status" --jq '[.statuses[] | select(.context == "deploy/dev")] | sort_by(.created_at) | last | .state // ""')"
+          if [[ "$ci_count" -eq 0 ]]; then
+            echo "::error::No successful main-branch CI run was found for ${commit_sha}."
+            exit 1
+          fi
+          if [[ "$dev_state" != "success" ]]; then
+            echo "::error::Deploy dev has not succeeded for ${commit_sha}. Promote the tested dev commit."
+            exit 1
+          fi
+          echo "Promoting ${commit_sha}; CI and dev deployment both succeeded."
+
+  deploy:
+    needs: verify-promotion
+    uses: ./.github/workflows/deploy-environment.yml
+    permissions:
+      contents: read
+      id-token: write
+      statuses: write
+    with:
+      environment: prod
+      ref: ${{ github.sha }}

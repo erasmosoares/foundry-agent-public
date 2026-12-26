@@ -1,0 +1,8 @@
+project_name          = "foundry-agent"
+subscription_id       = "REPLACE_WITH_AZURE_SUBSCRIPTION_ID"
+github_owner          = "YOUR_GITHUB_OWNER"
+github_repository     = "YOUR_REPOSITORY_NAME"
+github_owner_id       = "YOUR_NUMERIC_OWNER_ID"
+github_repository_id  = "YOUR_NUMERIC_REPOSITORY_ID"
+location              = "canadaeast"
+state_storage_account_prefix = "tfstate"

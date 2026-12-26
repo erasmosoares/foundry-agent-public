@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 258" font-family="Arial, sans-serif" fill="#142e48">
+<title>Deployment from main to production</title>
+<style>
+.pulse { opacity: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: focus 6s ease-in-out 2; opacity: 0 }
+  @keyframes focus { 0%,25%,100% {opacity:0} 5%,20% {opacity:1} }
+}
+</style>
+
+<rect width="1120" height="258" rx="18" fill="#f4f7fb"/>
+<text x="34" y="49" font-size="29" font-weight="700">One commit from main to production</text>
+<g transform="translate(155 74)" text-anchor="middle" fill="#006c67">
+  <rect x="-121" width="242" height="152" rx="11" fill="white" stroke="#d3dfea"/>
+  <rect class="pulse" style="animation-delay:0.0s" x="-121" width="242" height="152" rx="11" fill="none" stroke="#006c67" stroke-width="3"/>
+  <path transform="translate(0 33) scale(.85)" d="M-18 0H-8M8 0H18M8 0A8 8 0 1 1 -8 0A8 8 0 1 1 8 0" stroke="#006c67" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <text y="76" font-size="19" font-weight="700">Push to main</text>
+  <text y="103" font-size="16" fill="#354e66">Run Python tests and</text>
+  <text y="125" font-size="16" fill="#354e66">validate YAML and Terraform</text>
+</g>
+<path d="M280 150h18m-7 -7 7 7 -7 7" fill="none" stroke="#006c67" stroke-width="3"/>
+<g transform="translate(425 74)" text-anchor="middle" fill="#2159ae">
+  <rect x="-121" width="242" height="152" rx="11" fill="white" stroke="#d3dfea"/>
+  <rect class="pulse" style="animation-delay:1.5s" x="-121" width="242" height="152" rx="11" fill="none" stroke="#2159ae" stroke-width="3"/>
+  <path transform="translate(0 33) scale(.85)" d="M-16 -14H16V9H-16Z M0 9V16M-8 16H8M-8 -3L-3 2L7 -8" stroke="#2159ae" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <text y="76" font-size="19" font-weight="700">Deploy dev</text>
+  <text y="103" font-size="16" fill="#354e66">After CI passes, deploy</text>
+  <text y="125" font-size="16" fill="#354e66">the tested commit</text>
+</g>
+<path d="M550 150h18m-7 -7 7 7 -7 7" fill="none" stroke="#2159ae" stroke-width="3"/>
+<g transform="translate(695 74)" text-anchor="middle" fill="#7142a1">
+  <rect x="-121" width="242" height="152" rx="11" fill="white" stroke="#d3dfea"/>
+  <rect class="pulse" style="animation-delay:3.0s" x="-121" width="242" height="152" rx="11" fill="none" stroke="#7142a1" stroke-width="3"/>
+  <path transform="translate(0 33) scale(.85)" d="M-13 -16H13V16H-13Z M-6 -8H6M-6 0H6M-6 8H0" stroke="#7142a1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <text y="76" font-size="19" font-weight="700">Promote manually</text>
+  <text y="103" font-size="16" fill="#354e66">Select the same commit</text>
+  <text y="125" font-size="16" fill="#354e66">after dev succeeds</text>
+</g>
+<path d="M820 150h18m-7 -7 7 7 -7 7" fill="none" stroke="#7142a1" stroke-width="3"/>
+<g transform="translate(965 74)" text-anchor="middle" fill="#945012">
+  <rect x="-121" width="242" height="152" rx="11" fill="white" stroke="#d3dfea"/>
+  <rect class="pulse" style="animation-delay:4.5s" x="-121" width="242" height="152" rx="11" fill="none" stroke="#945012" stroke-width="3"/>
+  <path transform="translate(0 33) scale(.85)" d="M0 -18L15 -12V-2Q15 11 0 18Q-15 11 -15 -2V-12Z M-7 0L-2 5L8 -6" stroke="#945012" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <text y="76" font-size="19" font-weight="700">Deploy prod</text>
+  <text y="103" font-size="16" fill="#354e66">Wait for approval if</text>
+  <text y="125" font-size="16" fill="#354e66">reviewers are required</text>
+</g>
+</svg>

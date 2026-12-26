@@ -1,0 +1,15 @@
+# The default Foundry prompt agent.
+name: foundry-agent
+version: 1.4.1
+model: gpt-4.1-mini
+description: >
+  Knowledge-grounded assistant using Foundry File Search over documents
+  synchronized from the Azure Blob source. Cites retrieved sources.
+
+instructions_file: instructions.md
+
+tools:
+  - type: file_search
+    description: >
+      Retrieve knowledge from the Foundry vector store populated by the
+      separate Blob-to-File-Search ingestion workflow.

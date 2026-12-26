@@ -1,0 +1,11 @@
+{
+  "files": {
+    "example.pdf": {
+      "file_id": "file-EXAMPLE_REPLACE_WITH_REAL_ID",
+      "sha256": "REPLACE_WITH_SHA256"
+    }
+  },
+  "name": "foundry-agent-kb",
+  "updated_at": "2026-12-07T00:00:00+00:00",
+  "vector_store_id": "vs_EXAMPLE_REPLACE_WITH_REAL_ID"
+}

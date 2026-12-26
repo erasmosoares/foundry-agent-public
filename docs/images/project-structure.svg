@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 695" font-family="Arial, sans-serif" fill="#142e48">
+<title>foundry-agent/</title>
+<rect width="1120" height="695" fill="#f4f7fb" rx="18"/>
+<text x="34" y="49" font-size="29" font-weight="700" fill="#142e48" text-anchor="start">foundry-agent/</text>
+<path d="M49 64V643" stroke="#92a9bf" stroke-width="2"/>
+<path d="M49 93h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 82h11l5 5h14v17H76Z" fill="#006c67"/>
+<text x="122" y="100" font-size="20" font-weight="700" fill="#006c67" text-anchor="start">agents/researcher/</text>
+<text x="412" y="100" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Agent configuration and instructions</text>
+<path d="M49 143h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 132h11l5 5h14v17H76Z" fill="#006c67"/>
+<text x="122" y="150" font-size="20" font-weight="700" fill="#006c67" text-anchor="start">src/app/</text>
+<text x="412" y="150" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Chat host, agent publishing, tools and citations</text>
+<path d="M49 193h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 182h11l5 5h14v17H76Z" fill="#2159ae"/>
+<text x="122" y="200" font-size="20" font-weight="700" fill="#2159ae" text-anchor="start">src/knowledge/</text>
+<text x="412" y="200" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Document ingestion and vector store synchronization</text>
+<path d="M49 243h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 232h11l5 5h14v17H76Z" fill="#2159ae"/>
+<text x="122" y="250" font-size="20" font-weight="700" fill="#2159ae" text-anchor="start">knowledge/</text>
+<text x="412" y="250" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Local document staging and example manifest</text>
+<path d="M49 293h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 282h11l5 5h14v17H76Z" fill="#2159ae"/>
+<text x="122" y="300" font-size="20" font-weight="700" fill="#2159ae" text-anchor="start">scripts/</text>
+<text x="412" y="300" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Upload documents and print environment settings</text>
+<path d="M49 343h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 332h11l5 5h14v17H76Z" fill="#7142a1"/>
+<text x="122" y="350" font-size="20" font-weight="700" fill="#7142a1" text-anchor="start">.github/workflows/</text>
+<text x="412" y="350" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">CI, deployments and scheduled ingestion</text>
+<path d="M49 393h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 382h11l5 5h14v17H76Z" fill="#7142a1"/>
+<text x="122" y="400" font-size="20" font-weight="700" fill="#7142a1" text-anchor="start">infra/bootstrap/</text>
+<text x="412" y="400" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Shared state storage and GitHub identities</text>
+<path d="M49 443h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 432h11l5 5h14v17H76Z" fill="#7142a1"/>
+<text x="122" y="450" font-size="20" font-weight="700" fill="#7142a1" text-anchor="start">infra/environments/</text>
+<text x="412" y="450" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Example settings for dev and prod</text>
+<path d="M49 493h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 482h11l5 5h14v17H76Z" fill="#7142a1"/>
+<text x="122" y="500" font-size="20" font-weight="700" fill="#7142a1" text-anchor="start">infra/terraform/</text>
+<text x="412" y="500" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Foundry, model deployments and Blob Storage</text>
+<path d="M49 543h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 532h11l5 5h14v17H76Z" fill="#945012"/>
+<text x="122" y="550" font-size="20" font-weight="700" fill="#945012" text-anchor="start">tests/</text>
+<text x="412" y="550" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Python unit tests</text>
+<path d="M49 593h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 582h11l5 5h14v17H76Z" fill="#945012"/>
+<text x="122" y="600" font-size="20" font-weight="700" fill="#945012" text-anchor="start">evals/</text>
+<text x="412" y="600" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Smoke evaluation runner and test cases</text>
+<path d="M49 643h27" stroke="#92a9bf" stroke-width="2"/><path d="M76 632h11l5 5h14v17H76Z" fill="#945012"/>
+<text x="122" y="650" font-size="20" font-weight="700" fill="#945012" text-anchor="start">docs/</text>
+<text x="412" y="650" font-size="19" font-weight="400" fill="#142e48" text-anchor="start">Architecture notes and diagrams</text>
+</svg>

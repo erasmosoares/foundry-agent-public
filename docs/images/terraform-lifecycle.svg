@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 222" font-family="Arial, sans-serif" fill="#142e48">
+<title>From local bootstrap to production</title>
+<rect width="1120" height="222" rx="18" fill="#f4f7fb"/>
+<text x="34" y="49" font-size="29" font-weight="700">From local bootstrap to production</text>
+<rect x="34" y="78" width="242" height="112" rx="11" fill="white" stroke="#d3dfea"/>
+<text x="155" y="110" text-anchor="middle" font-size="19" font-weight="700" fill="#006c67">01   Bootstrap</text>
+<text x="155" y="136" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">Create identities and</text>
+<text x="155" y="162" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">shared state storage</text>
+<rect x="304" y="78" width="242" height="112" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M280 134h18m-7 -7 7 7 -7 7" stroke="#2159ae" stroke-width="3" fill="none"/>
+<text x="425" y="110" text-anchor="middle" font-size="19" font-weight="700" fill="#2159ae">02   Configure</text>
+<text x="425" y="136" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">Set GitHub variables</text>
+<text x="425" y="162" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">from bootstrap outputs</text>
+<rect x="574" y="78" width="242" height="112" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M550 134h18m-7 -7 7 7 -7 7" stroke="#7142a1" stroke-width="3" fill="none"/>
+<text x="695" y="110" text-anchor="middle" font-size="19" font-weight="700" fill="#7142a1">03   Deploy dev</text>
+<text x="695" y="136" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">After CI passes, apply</text>
+<text x="695" y="162" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">with the dev state key</text>
+<rect x="844" y="78" width="242" height="112" rx="11" fill="white" stroke="#d3dfea"/>
+<path d="M820 134h18m-7 -7 7 7 -7 7" stroke="#945012" stroke-width="3" fill="none"/>
+<text x="965" y="110" text-anchor="middle" font-size="19" font-weight="700" fill="#945012">04   Promote prod</text>
+<text x="965" y="136" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">Apply the same commit</text>
+<text x="965" y="162" text-anchor="middle" font-size="16" font-weight="400" fill="#354e66">with the prod state key</text>
+</svg>

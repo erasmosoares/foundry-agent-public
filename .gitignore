@@ -1,0 +1,56 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Terraform local cache and state; commit the dependency lock file.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+terraform.tfvars.*
+!infra/bootstrap/terraform.tfvars.example
+/infra/environments/*.tfvars
+!/infra/environments/*.tfvars.example
+
+# Knowledge base data
+knowledge/data/*
+!knowledge/data/.gitkeep
+knowledge/vector-store.json
+
+# Generated evaluation reports may contain retrieved knowledge or model output.
+evals/results/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw recordings and screenshots may contain credentials and personal data
+/docs/draft/
+
+# Local Terraform plans, credentials and private keys
+tfplan
+*.tfvars
+!infra/bootstrap/terraform.tfvars.example
+.terraformrc
+terraform.rc
+*.pem
+*.pfx
+*.key
+*.tfvars.json
+crash*.log

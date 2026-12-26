@@ -1,0 +1,6 @@
+# Responses API and versioned prompt-agent operations.
+azure-ai-projects==2.12.1
+azure-identity
+openai>=3,<4
+python-dotenv
+pyyaml

@@ -1,0 +1,181 @@
+name: Deploy environment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub and Azure environment name
+        required: true
+        type: string
+      ref:
+        description: Commit SHA to deploy
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+  statuses: write
+
+concurrency:
+  group: foundry-agent-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.ENABLE_AZURE_WORKFLOWS == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_PRINCIPAL_ID: ${{ secrets.AZURE_PRINCIPAL_ID }}
+      PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_STATE_RESOURCE_GROUP: ${{ vars.TF_STATE_RESOURCE_GROUP }}
+      TF_STATE_STORAGE_ACCOUNT: ${{ vars.TF_STATE_STORAGE_ACCOUNT }}
+      TF_STATE_CONTAINER: ${{ vars.TF_STATE_CONTAINER }}
+      TF_VAR_environment: ${{ inputs.environment }}
+      TF_VAR_project_name: ${{ vars.PROJECT_NAME }}
+      TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_github_principal_id: ${{ secrets.AZURE_PRINCIPAL_ID }}
+      AGENT_MODEL: ${{ vars.AGENT_MODEL }}
+      VECTOR_STORE_FALLBACK: ${{ vars.FILE_SEARCH_VECTOR_STORE_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4
+        with:
+          terraform_version: 1.13.1
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Validate environment configuration
+        shell: bash
+        run: |
+          if [[ "$DEPLOY_ENVIRONMENT" != "dev" && "$DEPLOY_ENVIRONMENT" != "prod" ]]; then
+            echo "::error::Unsupported environment '$DEPLOY_ENVIRONMENT'."
+            exit 1
+          fi
+          for name in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_PRINCIPAL_ID PROJECT_NAME TF_STATE_RESOURCE_GROUP TF_STATE_STORAGE_ACCOUNT TF_STATE_CONTAINER; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing GitHub Environment setting '$name' in environment '$DEPLOY_ENVIRONMENT'."
+              exit 1
+            fi
+          done
+
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Initialize environment Terraform state
+        run: |
+          terraform -chdir=infra/terraform init -input=false \
+            -backend-config="resource_group_name=${TF_STATE_RESOURCE_GROUP}" \
+            -backend-config="storage_account_name=${TF_STATE_STORAGE_ACCOUNT}" \
+            -backend-config="container_name=${TF_STATE_CONTAINER}" \
+            -backend-config="key=${PROJECT_NAME}-${DEPLOY_ENVIRONMENT}.tfstate" \
+            -backend-config="use_azuread_auth=true" \
+            -backend-config="use_oidc=true" \
+            -backend-config="client_id=${ARM_CLIENT_ID}" \
+            -backend-config="tenant_id=${ARM_TENANT_ID}" \
+            -backend-config="subscription_id=${ARM_SUBSCRIPTION_ID}"
+
+      - name: Plan environment infrastructure
+        run: terraform -chdir=infra/terraform plan -input=false -out=tfplan
+
+      - name: Apply environment infrastructure
+        run: terraform -chdir=infra/terraform apply -input=false tfplan
+
+      - name: Load environment settings and vector-store manifest
+        id: vector_store
+        run: |
+          project_endpoint="$(terraform -chdir=infra/terraform output -raw project_endpoint)"
+          model_name="${AGENT_MODEL:-$(terraform -chdir=infra/terraform output -raw model_deployment_name)}"
+          storage_account="$(terraform -chdir=infra/terraform output -raw knowledge_storage_account_name)"
+          source_container="$(terraform -chdir=infra/terraform output -raw knowledge_source_container_name)"
+          manifest_container="$(terraform -chdir=infra/terraform output -raw knowledge_manifest_container_name)"
+          manifest_exists="false"
+          blob_check_succeeded="false"
+          for attempt in $(seq 1 10); do
+            if manifest_exists="$(az storage blob exists --account-name "$storage_account" --container-name "$manifest_container" --name vector-store.json --auth-mode login --query exists -o tsv 2>/dev/null)"; then
+              blob_check_succeeded="true"
+              break
+            fi
+            echo "Waiting for Blob data role assignment propagation (${attempt}/10)..."
+            sleep 15
+          done
+          if [[ "$blob_check_succeeded" != "true" ]]; then
+            echo "::error::Could not check the knowledge manifest Blob; verify the environment identity's Storage Blob data role."
+            exit 1
+          fi
+          if [[ "$manifest_exists" == "true" ]]; then
+            az storage blob download --account-name "$storage_account" --container-name "$manifest_container" --name vector-store.json --file knowledge/vector-store.json --auth-mode login --overwrite true --only-show-errors --output none --no-progress
+            store_id="$(python -c 'import json; print(json.load(open("knowledge/vector-store.json")).get("vector_store_id") or "")')"
+          else
+            store_id="$VECTOR_STORE_FALLBACK"
+            if [[ -n "$store_id" ]]; then
+              VECTOR_STORE_ID="$store_id" python -c 'import json, os; print(json.dumps({"vector_store_id": os.environ["VECTOR_STORE_ID"], "name": "foundry-agent-kb", "files": {}}))' > knowledge/vector-store.json
+            fi
+          fi
+          echo "PROJECT_ENDPOINT=${project_endpoint}" >> "$GITHUB_ENV"
+          echo "AGENT_MODEL=${model_name}" >> "$GITHUB_ENV"
+          echo "FILE_SEARCH_VECTOR_STORE_ID=${store_id}" >> "$GITHUB_ENV"
+          if [[ -n "$store_id" ]]; then echo "configured=true" >> "$GITHUB_OUTPUT"; else echo "configured=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Environment: ${DEPLOY_ENVIRONMENT}"
+          echo "Foundry resource group: $(terraform -chdir=infra/terraform output -raw resource_group_name)"
+          echo "Foundry account: $(terraform -chdir=infra/terraform output -raw foundry_account_name)"
+          echo "Foundry project: $(terraform -chdir=infra/terraform output -raw foundry_project_name)"
+          echo "Knowledge storage account: ${storage_account}"
+          echo "Knowledge source container: ${source_container}"
+
+      - name: Deploy researcher agent version
+        if: ${{ steps.vector_store.outputs.configured == 'true' }}
+        run: python -m src.app.main --deploy-only
+
+      - name: Run online smoke evaluations
+        if: ${{ steps.vector_store.outputs.configured == 'true' }}
+        run: python -m evals.run_evals
+
+      - name: Explain skipped agent deployment
+        if: ${{ steps.vector_store.outputs.configured != 'true' }}
+        run: echo "Infrastructure is ready. Upload documents to this environment's knowledge-source container and run Ingest knowledge to publish the agent."
+
+  record-dev-deployment:
+    permissions:
+      statuses: write
+    if: ${{ always() && inputs.environment == 'dev' }}
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPLOY_RESULT: ${{ needs.deploy.result }}
+      DEPLOYED_COMMIT: ${{ inputs.ref }}
+    steps:
+      - name: Record dev deployment result on the deployed commit
+        shell: bash
+        run: |
+          state="${DEPLOY_RESULT}"
+          if [[ "$state" != "success" && "$state" != "failure" ]]; then state="error"; fi
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${DEPLOYED_COMMIT}" \
+            --method POST \
+            -f state="$state" \
+            -f context="deploy/dev" \
+            -f description="Deploy dev workflow result: ${DEPLOY_RESULT}"
